@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIJJU COOKING - Pro Edition</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background: linear-gradient(120deg,#1a1a1a,#2d2d2d,#1a1a1a);
+color:white;
+overflow-x:hidden;
+}
+
+/* LOADER */
+#loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:999;
+animation: fadeOut 2s ease 3s forwards;
+}
+
+#loader h1{
+font-size:40px;
+color:#ffcc00;
+letter-spacing:3px;
+animation: zoom 1.5s infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+
+@keyframes fadeOut{
+to{opacity:0;visibility:hidden;}
+}
+
+/* HEADER */
+header{
+padding:20px;
+text-align:center;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+z-index:10;
+}
+
+header h1{
+color:#ffcc00;
+font-size:32px;
+}
+
+/* SEARCH */
+.search-box{
+margin-top:10px;
+}
+
+.search-box input{
+padding:10px;
+width:60%;
+border:none;
+border-radius:20px;
+outline:none;
+}
+
+/* CONTAINER */
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:20px;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.08);
+padding:15px;
+border-radius:15px;
+transition:0.3s;
+cursor:pointer;
+backdrop-filter:blur(10px);
+}
+
+.card:hover{
+transform:scale(1.05);
+background:rgba(255,255,255,0.15);
+}
+
+.card h3{
+color:#ffcc00;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:14px;
+opacity:0.8;
+}
+
+/* BUTTON */
+.btn{
+margin-top:10px;
+padding:8px 15px;
+border:none;
+border-radius:20px;
+background:#ffcc00;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#ffaa00;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:20px;
+background:black;
+margin-top:20px;
+color:#aaa;
+}
+
+/* ANIMATION FLOAT */
+.float{
+animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+<h1>VIJJU COOKING</h1>
+<p>Loading delicious recipes...</p>
+</div>
+
+<!-- HEADER -->
+<header>
+<h1>🍲 VIJJU COOKING</h1>
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Search recipes...">
+</div>
+</header>
+
+<!-- CONTENT -->
+<div class="container" id="recipeContainer">
+
+<div class="card float">
+<h3>Paneer Butter Masala</h3>
+<p>Rich creamy paneer curry made with tomato gravy.</p>
+<button class="btn">View Recipe</button>
+</div>
+
+<div class="card float">
+<h3>Chicken Curry</h3>
+<p>Spicy and flavorful Indian chicken curry.</p>
+<button class="btn">View Recipe</button>
+</div>
+
+<div class="card float">
+<h3>Biryani</h3>
+<p>Hyderabadi dum biryani full of aroma and taste.</p>
+<button class="btn">View Recipe</button>
+</div>
+
+<div class="card float">
+<h3>Gulab Jamun</h3>
+<p>Soft sweet balls soaked in sugar syrup.</p>
+<button class="btn">View Recipe</button>
+</div>
+
+<div class="card float">
+<h3>Masala Dosa</h3>
+<p>Crispy dosa with potato filling and chutney.</p>
+<button class="btn">View Recipe</button>
+</div>
+
+<div class="card float">
+<h3>Pizza</h3>
+<p>Cheesy pizza loaded with toppings.</p>
+<button class="btn">View Recipe</button>
+</div>
+
+<div class="card float">
+<h3>Ice Cream</h3>
+<p>Cold creamy dessert for summer.</p>
+<button class="btn">View Recipe</button>
+</div>
+
+<div class="card float">
+<h3>Veg Fried Rice</h3>
+<p>Simple Indo-Chinese style fried rice.</p>
+<button class="btn">View Recipe</button>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+© 2026 VIJJU COOKING | Made with ❤️
+</footer>
+
+<script>
+// hide loader
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+},3000);
+
+// search filter
+document.getElementById("search").addEventListener("input",function(){
+let value=this.value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+let text=card.innerText.toLowerCase();
+card.style.display=text.includes(value)?"block":"none";
+});
+});
+</script>
+
+</body>
+</html>
